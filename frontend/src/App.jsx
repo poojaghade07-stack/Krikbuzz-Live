@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const API = "/api";
+const BACKEND = "https://krikbuzz-backend-dnyo.onrender.com";
+const API = BACKEND + "/api";
 const matchId = "demo";
 
 export default function App() {
@@ -108,7 +109,7 @@ export default function App() {
         const protocol = location.protocol === "https:" ? "wss" : "ws";
 
         socket = new WebSocket(
-          `${protocol}://${location.host}/ws?matchId=${matchId}&since=${lastSeq.current}`
+          `${BACKEND.replace("https://", "wss://")}/ws?matchId=${matchId}&since=${lastSeq.current}`
         );
 
         socket.onopen = () => setConnected(true);
@@ -387,7 +388,7 @@ export default function App() {
 
         {leaderboard.map(player => (
           <p key={player.user_id}>
-            {player.rank}. {player.name} � {player.points} points
+            {player.rank}. {player.name} — {player.points} points
           </p>
         ))}
       </section>
@@ -409,3 +410,4 @@ export default function App() {
     </main>
   );
 }
+

@@ -1,4 +1,5 @@
-import asyncio
+﻿import asyncio
+from fastapi.middleware.cors import CORSMiddleware
 
 from fastapi import (
     FastAPI,
@@ -679,3 +680,11 @@ from init_db import initialize_database
 @app.on_event("startup")
 async def startup_database():
     initialize_database()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
